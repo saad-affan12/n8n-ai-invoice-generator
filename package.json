@@ -1,0 +1,23 @@
+{
+  "name": "n8n-ai-invoice-generator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-powered invoice automation workflow built with n8n, SMTP, and Docker.",
+  "scripts": {
+    "lint:md": "npx markdownlint-cli2 \"**/*.md\""
+  },
+  "keywords": [
+    "n8n",
+    "invoice",
+    "automation",
+    "smtp",
+    "docker",
+    "workflow",
+    "ai"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/n8n-ai-invoice-generator.git"
+  },
+  "license": "MIT"
+}

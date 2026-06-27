@@ -1,0 +1,71 @@
+{
+  "name": "AI Invoice Generator",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [260, 300]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {"name": "customerEmail", "value": "customer@example.com", "type": "string"},
+            {"name": "customerName", "value": "Acme Corp", "type": "string"},
+            {"name": "invoiceNumber", "value": "INV-2026-001", "type": "string"},
+            {"name": "invoiceDate", "value": "2026-06-27", "type": "string"},
+            {"name": "dueDate", "value": "2026-07-27", "type": "string"},
+            {"name": "items", "value": "[{\"description\":\"Web Development\",\"quantity\":40,\"unitPrice\":150,\"total\":6000},{\"description\":\"UI/UX Design\",\"quantity\":20,\"unitPrice\":200,\"total\":4000}]", "type": "array"},
+            {"name": "subtotal", "value": 10000, "type": "number"},
+            {"name": "taxRate", "value": 10, "type": "number"},
+            {"name": "taxAmount", "value": 1000, "type": "number"},
+            {"name": "total", "value": 11000, "type": "number"},
+            {"name": "notes", "value": "Thank you for your business.", "type": "string"},
+            {"name": "companyName", "value": "Northstar Labs", "type": "string"},
+            {"name": "companyEmail", "value": "billing@northstarlabs.com", "type": "string"}
+          ]
+        }
+      },
+      "id": "invoice-data",
+      "name": "Invoice Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const invoice = items[0].json; const lineItems = invoice.items || []; let rows = ''; lineItems.forEach((item, index) => { rows += `<tr><td>${item.description}</td><td>${item.quantity}</td><td>$${(item.unitPrice || 0).toFixed(2)}</td><td>$${(item.total || 0).toFixed(2)}</td></tr>`; }); return [{ json: { ...invoice, rows } }];"
+      },
+      "id": "generate-html",
+      "name": "Generate Invoice HTML",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [740, 300]
+    },
+    {
+      "parameters": {
+        "fromEmail": "billing@northstarlabs.com",
+        "toEmail": "={{$json.customerEmail}}",
+        "subject": "Invoice #{{$json.invoiceNumber}}",
+        "html": "<h3>Hello {{$json.customerName}},</h3><p>Please find your invoice attached.</p><p>Thank you for your business.</p>",
+        "options": {"fileAttachments": "invoice"}
+      },
+      "id": "send-email",
+      "name": "Send Invoice Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [980, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {"main": [[{"node": "Invoice Data", "type": "main", "index": 0}]]},
+    "Invoice Data": {"main": [[{"node": "Generate Invoice HTML", "type": "main", "index": 0}]]},
+    "Generate Invoice HTML": {"main": [[{"node": "Send Invoice Email", "type": "main", "index": 0}]]}
+  },
+  "active": false,
+  "settings": {"executionOrder": "v1"},
+  "versionId": "workflow-1"
+}

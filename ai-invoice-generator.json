@@ -1,0 +1,203 @@
+{
+  "name": "Claude_workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "423ad32d-516f-4035-a324-2a6ba68e12da",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        256,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "customer-email",
+              "name": "customerEmail",
+              "value": "customer@example.com",
+              "type": "string"
+            },
+            {
+              "id": "customer-name",
+              "name": "customerName",
+              "value": "Acme Corp",
+              "type": "string"
+            },
+            {
+              "id": "invoice-number",
+              "name": "invoiceNumber",
+              "value": "INV-2026-001",
+              "type": "string"
+            },
+            {
+              "id": "invoice-date",
+              "name": "invoiceDate",
+              "value": "2026-06-27",
+              "type": "string"
+            },
+            {
+              "id": "due-date",
+              "name": "dueDate",
+              "value": "2026-07-27",
+              "type": "string"
+            },
+            {
+              "id": "items",
+              "name": "items",
+              "value": "[{\"description\":\"Web Development\",\"quantity\":40,\"unitPrice\":150,\"total\":6000},{\"description\":\"UI/UX Design\",\"quantity\":20,\"unitPrice\":200,\"total\":4000},{\"description\":\"Server Setup & Deployment\",\"quantity\":1,\"unitPrice\":2500,\"total\":2500}]",
+              "type": "array"
+            },
+            {
+              "id": "subtotal",
+              "name": "subtotal",
+              "value": 12500,
+              "type": "number"
+            },
+            {
+              "id": "tax-rate",
+              "name": "taxRate",
+              "value": 10,
+              "type": "number"
+            },
+            {
+              "id": "tax-amount",
+              "name": "taxAmount",
+              "value": 1250,
+              "type": "number"
+            },
+            {
+              "id": "total",
+              "name": "total",
+              "value": "13750",
+              "type": "number"
+            },
+            {
+              "id": "notes",
+              "name": "notes",
+              "value": "Payment due within 30 days. Thank you for your business!",
+              "type": "string"
+            },
+            {
+              "id": "company-name",
+              "name": "companyName",
+              "value": "My Business LLC",
+              "type": "string"
+            },
+            {
+              "id": "company-email",
+              "name": "companyEmail",
+              "value": "billing@mybusiness.com",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3c0b58a7-e1b6-4b6d-8be3-6ccdf3393747",
+      "name": "Invoice Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        512,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get the invoice data from the first item\nconst invoice = items[0].json;\nconst lineItems = invoice.items || [];\n\n// Build items table rows\nlet itemsRows = '';\nlineItems.forEach((item, index) => {\n  itemsRows += `<tr${index % 2 === 0 ? ' style=\"background-color: #f8f9fa;\"' : ''}>\n    <td style=\"padding: 12px 16px; border-bottom: 1px solid #e9ecef;\">${item.description}</td>\n    <td style=\"padding: 12px 16px; border-bottom: 1px solid #e9ecef; text-align: center;\">${item.quantity}</td>\n    <td style=\"padding: 12px 16px; border-bottom: 1px solid #e9ecef; text-align: right;\">$${(item.unitPrice || 0).toFixed(2)}</td>\n    <td style=\"padding: 12px 16px; border-bottom: 1px solid #e9ecef; text-align: right;\">$${(item.total || 0).toFixed(2)}</td>\n  </tr>`;\n});\n\n// Format current date\nconst invoiceDate = invoice.invoiceDate || new Date().toISOString().split('T')[0];\nconst dueDate = invoice.dueDate || '';\nconst invoiceNumber = invoice.invoiceNumber || 'INV-001';\nconst subtotal = invoice.subtotal || 0;\nconst taxRate = invoice.taxRate || 0;\nconst taxAmount = invoice.taxAmount || 0;\nconst total = invoice.total || 0;\nconst notes = invoice.notes || '';\n\n// Build the complete HTML\nconst invoiceHtml = `<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Invoice ${invoiceNumber}</title>\n</head>\n<body style=\"margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f6f9; color: #333;\">\n  <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color: #f4f6f9; padding: 40px 20px;\">\n    <tr>\n      <td align=\"center\">\n        <table width=\"800\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color: #ffffff; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); overflow: hidden;\">\n          <!-- Header -->\n          <tr>\n            <td style=\"background: linear-gradient(135deg, #2563eb, #1d4ed8); padding: 40px 48px;\">\n              <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\">\n                <tr>\n                  <td style=\"font-size: 0;\">\n                    <h1 style=\"margin: 0; color: #ffffff; font-size: 28px; font-weight: 700; letter-spacing: 1px;\">INVOICE</h1>\n                    <p style=\"margin: 4px 0 0 0; color: rgba(255,255,255,0.85); font-size: 14px;\">${invoiceNumber}</p>\n                  </td>\n                  <td align=\"right\" style=\"font-size: 0;\">\n                    <h2 style=\"margin: 0; color: #ffffff; font-size: 20px; font-weight: 600;\">${invoice.companyName || 'Your Company'}</h2>\n                  </td>\n                </tr>\n              </table>\n            </td>\n          </tr>\n          <!-- From / To -->\n          <tr>\n            <td style=\"padding: 32px 48px;\">\n              <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\">\n                <tr>\n                  <td valign=\"top\" style=\"width: 50%;\">\n                    <h3 style=\"margin: 0 0 8px 0; color: #6b7280; font-size: 12px; text-transform: uppercase; letter-spacing: 1px;\">From</h3>\n                    <p style=\"margin: 0; font-size: 15px; line-height: 1.6; color: #333;\">\n                      <strong>${invoice.companyName || 'Your Company'}</strong><br>\n                      ${invoice.companyEmail ? invoice.companyEmail + '<br>' : ''}\n                    </p>\n                  </td>\n                  <td valign=\"top\" style=\"width: 50%;\">\n                    <h3 style=\"margin: 0 0 8px 0; color: #6b7280; font-size: 12px; text-transform: uppercase; letter-spacing: 1px;\">Bill To</h3>\n                    <p style=\"margin: 0; font-size: 15px; line-height: 1.6; color: #333;\">\n                      <strong>${invoice.customerName || 'Customer'}</strong><br>\n                      ${invoice.customerEmail || ''}\n                    </p>\n                  </td>\n                </tr>\n              </table>\n            </td>\n          </tr>\n          <!-- Invoice Details -->\n          <tr>\n            <td style=\"padding: 0 48px 24px;\">\n              <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\">\n                <tr>\n                  <td style=\"padding: 12px 20px; background-color: #f8fafc; border-radius: 8px;\">\n                    <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\">\n                      <tr>\n                        <td style=\"text-align: center; border-right: 1px solid #e2e8f0; padding: 8px 16px;\">\n                          <div style=\"color: #6b7280; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;\">Invoice Date</div>\n                          <div style=\"color: #333; font-size: 15px; font-weight: 600; margin-top: 4px;\">${invoiceDate}</div>\n                        </td>\n                        <td style=\"text-align: center; border-right: 1px solid #e2e8f0; padding: 8px 16px;\">\n                          <div style=\"color: #6b7280; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;\">Due Date</div>\n                          <div style=\"color: #333; font-size: 15px; font-weight: 600; margin-top: 4px;\">${dueDate || 'N/A'}</div>\n                        </td>\n                        <td style=\"text-align: center; padding: 8px 16px;\">\n                          <div style=\"color: #6b7280; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;\">Amount Due</div>\n                          <div style=\"color: #059669; font-size: 15px; font-weight: 700; margin-top: 4px;\">$${(total || 0).toFixed(2)}</div>\n                        </td>\n                      </tr>\n                    </table>\n                  </td>\n                </tr>\n              </table>\n            </td>\n          </tr>\n          <!-- Items Table -->\n          <tr>\n            <td style=\"padding: 0 48px 24px;\">\n              <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-collapse: collapse;\">\n                <thead>\n                  <tr style=\"background-color: #f1f5f9;\">\n                    <th style=\"padding: 14px 16px; text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: #6b7280; border-bottom: 2px solid #e2e8f0;\">Description</th>\n                    <th style=\"padding: 14px 16px; text-align: center; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: #6b7280; border-bottom: 2px solid #e2e8f0;\">Qty</th>\n                    <th style=\"padding: 14px 16px; text-align: right; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: #6b7280; border-bottom: 2px solid #e2e8f0;\">Unit Price</th>\n                    <th style=\"padding: 14px 16px; text-align: right; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: #6b7280; border-bottom: 2px solid #e2e8f0;\">Total</th>\n                  </tr>\n                </thead>\n                <tbody>\n                  ${itemsRows}\n                </tbody>\n              </table>\n            </td>\n          </tr>\n          <!-- Totals -->\n          <tr>\n            <td style=\"padding: 0 48px 24px;\">\n              <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\">\n                <tr>\n                  <td style=\"width: 50%;\">\n                    ${notes ? `<p style=\"margin: 0; font-size: 13px; color: #6b7280; font-style: italic;\">${notes}</p>` : ''}\n                  </td>\n                  <td style=\"width: 50%;\">\n                    <table width=\"100%\" cellpadding=\"6\" cellspacing=\"0\">\n                      <tr>\n                        <td style=\"text-align: right; font-size: 14px; color: #6b7280;\">Subtotal</td>\n                        <td style=\"text-align: right; font-size: 14px; color: #333; font-weight: 500; width: 120px;\">$${(subtotal || 0).toFixed(2)}</td>\n                      </tr>\n                      <tr>\n                        <td style=\"text-align: right; font-size: 14px; color: #6b7280;\">Tax (${taxRate}%)</td>\n                        <td style=\"text-align: right; font-size: 14px; color: #333; font-weight: 500;\">$${(taxAmount || 0).toFixed(2)}</td>\n                      </tr>\n                      <tr>\n                        <td style=\"border-top: 2px solid #e2e8f0; padding-top: 12px; text-align: right; font-size: 16px; color: #333; font-weight: 700;\">Total</td>\n                        <td style=\"border-top: 2px solid #e2e8f0; padding-top: 12px; text-align: right; font-size: 18px; color: #059669; font-weight: 700;\">$${(total || 0).toFixed(2)}</td>\n                      </tr>\n                    </table>\n                  </td>\n                </tr>\n              </table>\n            </td>\n          </tr>\n          <!-- Footer -->\n          <tr>\n            <td style=\"padding: 24px 48px; background-color: #f8fafc; border-top: 1px solid #e2e8f0;\">\n              <p style=\"margin: 0; font-size: 12px; color: #9ca3af; text-align: center;\">\n                Thank you for your business!<br>\n                ${invoice.companyName || 'Your Company'} &mdash; ${invoice.companyEmail || ''}\n              </p>\n            </td>\n          </tr>\n        </table>\n      </td>\n    </tr>\n  </table>\n</body>\n</html>`;\n\n// Create binary data for email attachment\nconst binaryData = Buffer.from(invoiceHtml).toString('base64');\n\n// Return the invoice data with HTML and binary attachment\nreturn [{\n  json: {\n    ...invoice,\n    invoiceHtml: invoiceHtml\n  },\n  binary: {\n    'invoice': {\n      data: binaryData,\n      mimeType: 'text/html',\n      fileName: 'Invoice-INV-1001.html'\n    }\n  }\n}];"
+      },
+      "id": "d4f9099e-4237-41cb-aa84-116e3c53236d",
+      "name": "Generate Invoice HTML",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        752,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "billing@mybusiness.com",
+        "toEmail": "saadaffan129@gmail.com",
+        "subject": "Invoice #INV-1001",
+        "html": "=<h3>Hello Saad,</h3><p>Please find your invoice attached.</p><p>This invoice was generated automatically using n8n.</p><p>Thank you.</p>",
+        "options": {
+          "appendAttribution": false,
+          "fileAttachments": "invoice"
+        }
+      },
+      "id": "47130917-a45b-44a3-9906-c1bc3960e179",
+      "name": "Send Invoice Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1008,
+        304
+      ],
+      "webhookId": "1562fd96-9cca-469d-8d63-e746ff3e4edc",
+      "credentials": {
+        "smtp": {
+          "id": "Xb4xmpVQimLlawun",
+          "name": "SMTP account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Invoice Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Invoice Data": {
+      "main": [
+        [
+          {
+            "node": "Generate Invoice HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Invoice HTML": {
+      "main": [
+        [
+          {
+            "node": "Send Invoice Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "c067ef98-78f4-4c5a-b476-d6585a42518f",
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp",
+    "templateCredsSetupCompleted": true,
+    "instanceId": "360c495a05bc93fe8633b2ab61c791f6ac0fd551f217ad910abe7adc86256fa6"
+  },
+  "nodeGroups": [],
+  "id": "YbtTNgwlVCR5ADAm",
+  "tags": []
+}

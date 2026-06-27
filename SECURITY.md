@@ -2,7 +2,8 @@
 
 ## Reporting a vulnerability
 
-Please do not disclose security issues publicly. Send details to the maintainers privately.
+Please do not disclose security issues publicly. Send details to the
+maintainers privately.
 
 ## Response expectations
 

@@ -1,25 +1,19 @@
 # n8n AI Invoice Generator
 
-<div align="center">
-  <img src="assets/banner.png" alt="n8n AI Invoice Generator banner" width="100%" />
-</div>
+![n8n AI Invoice Generator banner](assets/banner.png)
 
-<div align="center">
-  <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License" />
-  <img src="https://img.shields.io/badge/n8n-Workflow-00A0D8.svg" alt="n8n" />
-  <img src="https://img.shields.io/badge/SMTP-Enabled-2F80ED.svg" alt="SMTP" />
-  <img src="https://img.shields.io/badge/Claude%20Code-Integrated-8B5CF6.svg" alt="Claude Code" />
-  <img src="https://img.shields.io/badge/Docker-Ready-2496ED.svg" alt="Docker" />
-</div>
+Generate, validate, and deliver polished invoices automatically.
 
-<p align="center">
-  <strong>Generate, validate, and deliver polished invoices automatically.</strong><br />
-  Built with n8n, SMTP, and a production-minded workflow that feels at home in modern automation stacks.
-</p>
+Built with n8n, SMTP, and a production-minded workflow that feels at home
+in modern automation stacks.
 
 ## Overview
 
-This repository contains an AI-assisted invoice automation workflow that turns structured invoice data into a professional HTML invoice, attaches it to an email, and sends it through SMTP. It is designed for local development with Docker and for production-style deployment workflows with validation checkpoints.
+This repository contains an AI-assisted invoice automation workflow that
+turns structured invoice data into a professional HTML invoice, attaches it
+to an email, and sends it through SMTP. It is designed for local
+development with Docker and for production-style deployment workflows with
+validation checkpoints.
 
 ### What it does
 
@@ -105,10 +99,9 @@ docker compose up -d
 
 ## 📸 Screenshots
 
-<div align="center">
-  <img src="screenshots/workflow.png" alt="Workflow overview" width="48%" />
-  <img src="screenshots/invoice-preview.png" alt="Invoice preview" width="48%" />
-</div>
+![Workflow overview](screenshots/workflow.png)
+
+![Invoice preview](screenshots/invoice-preview.png)
 
 ## 🛠️ Installation
 
@@ -146,7 +139,8 @@ For Gmail and Google Workspace users, use an App Password.
 
 ## ⭐ Star This Repository
 
-If this project helps your team automate invoicing, please consider starring it and sharing it with others.
+If this project helps your team automate invoicing, please consider starring
+it and sharing it with others.
 
 ## 🤝 Support
 

@@ -1,6 +1,7 @@
 # Contributing
 
-Contributions are welcome. Please keep changes focused, well-documented, and aligned with the project goals.
+Contributions are welcome. Please keep changes focused, well-documented,
+and aligned with the project goals.
 
 ## Development workflow
 
